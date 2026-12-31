@@ -2,7 +2,7 @@
 
 A PyTorch reference implementation comparing **Experience Replay** and **Elastic Weight Consolidation (EWC)** for mitigating catastrophic forgetting when a BERT-based intent classifier is trained sequentially across the domains of the HWU64 conversational dataset. The repository ships with a 16-configuration sweep over EWC strength and replay buffer size, plus the analysis pipeline that turns those runs into publication-grade plots and metrics.
 
-**Paper:** [Continual Learning for Text Command Classification Using EWC and Experience Replay](paper.pdf) (Aksan Gony Alif, Nowmi Islam; BRAC University).
+**Report:** [Continual Learning for Text Command Classification Using EWC and Experience Replay](paper.pdf) (Aksan Gony Alif, Nowmi Islam; BRAC University).
 
 ## Table of Contents
 
@@ -39,9 +39,9 @@ This project implements both, evaluates them in isolation and in combination on 
 
 ## Results at a Glance
 
-### Paper results
+### Report results
 
-The [paper](paper.pdf) trains on four HWU64 domains in sequence (general, calendar, play, qa). Forgetting is measured on the validation set, and each configuration was run once.
+The [report](paper.pdf) trains on four HWU64 domains in sequence (general, calendar, play, qa). Forgetting is measured on the validation set, and each configuration was run once.
 
 | Method | Test accuracy | Forgetting |
 | --- | ---: | ---: |
@@ -54,7 +54,7 @@ Experience Replay with 1000 stored examples cuts forgetting by 79.1% relative to
 
 ### Repository sweep
 
-The sweep below is a separate set of runs, so its numbers should not be compared directly with the paper's. It uses a different grid of EWC strengths, and the repository defaults differ from the paper's setup (learning rate 1e-5 instead of 5e-5, maximum length 128 instead of 32 tokens).
+The sweep below is a separate set of runs, so its numbers should not be compared directly with the report's. It uses a different grid of EWC strengths, and the repository defaults differ from the report's setup (learning rate 1e-5 instead of 5e-5, maximum length 128 instead of 32 tokens).
 
 The repository ships with a completed 4 × 4 sweep over EWC λ ∈ {0, 1, 10, 50} and replay buffer size ∈ {0, 100, 500, 1000}, run on the HWU64 sequence. The full per-strategy table lives at [comprehensive_analysis/metrics_summary.md](comprehensive_analysis/metrics_summary.md).
 
@@ -295,7 +295,7 @@ Released under the MIT License. See `LICENSE` if present, otherwise the standard
 
 ## Citation
 
-If you use this code or build on these results, please cite the paper:
+If you use this code or build on these results, please cite the report:
 
 ```bibtex
 @misc{alif2025continual,
